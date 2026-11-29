@@ -44,11 +44,11 @@ modules:
       # ------------------------------
       - |
         if [[ $(uname -m) == "x86_64" ]]; then
-          tar -xJf ../ffmpeg_linux_amd64.tar.xz
-          mv ffmpeg_linux_amd64 ffmpeg
+          tar -xJf ../ffmpeg_linux64.tar.xz
+          mv ffmpeg-n6.1-latest-linux64-gpl-shared-6.1-lto ffmpeg
         else
-          tar -xJf ../ffmpeg_linux_arm64.tar.xz
-          mv ffmpeg_linux_arm64 ffmpeg
+          tar -xJf ../ffmpeg_linuxarm64.tar.xz
+          mv ffmpeg-n6.1-latest-linuxarm64-gpl-shared-6.1-lto ffmpeg
         fi
 
       # ------------------------------
@@ -57,9 +57,6 @@ modules:
 
       - install -Dm755 ffmpeg/lib/*.so* -t /app/lib/
       - rm -rf ffmpeg/lib/*
-
-      - if [[ $(uname -m) == "x86_64" ]]; then install -Dm777 ../node_linux_amd64 node; fi
-      - if [[ $(uname -m) == "aarch64" ]]; then install -Dm777 ../node_linux_arm64 node; fi
 
       - jq '.build = {"asar":"false"}' <<<$(<package.json) > package.json
       - rm windows.ps1 linux.sh mac.sh crowdin.yml README.md tsconfig.json ytdownloader.json
@@ -91,20 +88,16 @@ modules:
     sources:
       - type: git
         url: https://github.com/aandrew-me/ytDownloader.git
-        commit: ebb62d4d90bf7ac9caec5349b4d317693a351a18
+        commit: b62247e74298d5a5aa1d33c653cb63b2776e2b0b
         dest: main
       - type: file
-        url: https://github.com/aandrew-me/ffmpeg-builds/releases/download/v8/ffmpeg_linux_amd64.tar.xz
-        sha256: 0aa5efcfde21f3fc75a1a685f7bbac6992c6fe2e11702e13f2d4a541d90a94cb
+        url: https://github.com/aandrew-me/FFmpeg-Builds-Custom/releases/download/latest/ffmpeg-n6.1-latest-linux64-gpl-shared-6.1-lto.tar.xz
+        dest-filename: ffmpeg_linux64.tar.xz
+        sha256: 557f98faab3546518a4bbe29283dc05b1771386238f08504991ea7f6af903a2a
       - type: file
-        url: https://github.com/aandrew-me/ffmpeg-builds/releases/download/v8/ffmpeg_linux_arm64.tar.xz
-        sha256: b8cec4c6d222dc0fbf6ec7e5d8df8b96dc2fa496b02178a9f07713158bfd0db8
-      - type: file
-        url: https://github.com/aandrew-me/ffmpeg-builds/releases/download/v8/node_linux_amd64
-        sha256: e6ec2c188d83d813f81f2de8aea084d74dce603ac1abedd0a30ad941b10087b2
-      - type: file
-        url: https://github.com/aandrew-me/ffmpeg-builds/releases/download/v8/node_linux_arm64
-        sha256: 41c1ec75816937af3893453a82b1535c566c65b682c67fbc59a0546b27c027bd
+        url: https://github.com/aandrew-me/FFmpeg-Builds-Custom/releases/download/latest/ffmpeg-n6.1-latest-linuxarm64-gpl-shared-6.1-lto.tar.xz
+        dest-filename: ffmpeg_linuxarm64.tar.xz
+        sha256: e666d72d59fa397e940abcbf5c956362e0be8e2c8dca78404cefe6e18ebfab2e
       - generated-sources.json
       # Wrapper to launch the app
       - type: script
