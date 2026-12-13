@@ -59,7 +59,7 @@ modules:
       - rm -rf ffmpeg/lib/*
 
       - jq '.build = {"asar":"false"}' <<<$(<package.json) > package.json
-      - rm windows.ps1 linux.sh mac.sh crowdin.yml README.md tsconfig.json ytdownloader.json
+      - rm windows.ps1 linux.sh mac.sh README.md tsconfig.json ytdownloader.json
       - |
         . ../flatpak-node/electron-builder-arch-args.sh
         npm run dist -- $ELECTRON_BUILDER_ARCH_ARGS --linux --dir -c.electronDist=/run/build/ytdownloader/flatpak-node/cache/electron
@@ -88,7 +88,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/aandrew-me/ytDownloader.git
-        commit: b62247e74298d5a5aa1d33c653cb63b2776e2b0b
+        commit: 928678a35773b8e0dd4f39ab70d99ccdca9387c4
         dest: main
       - type: file
         url: https://github.com/aandrew-me/FFmpeg-Builds-Custom/releases/download/latest/ffmpeg-n6.1-latest-linux64-gpl-shared-6.1-lto.tar.xz
