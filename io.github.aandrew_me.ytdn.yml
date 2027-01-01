@@ -85,7 +85,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/aandrew-me/ytDownloader.git
-        commit: 8f75c738739858a1354422295374088807924d2c
+        commit: 67c5620979c4d81248f27705abbef923e37e87aa
         dest: main
       - type: file
         url: https://github.com/aandrew-me/FFmpeg-Builds-Custom/releases/download/latest/ffmpeg-n6.1-latest-linux64-gpl-shared-6.1-lto.tar.xz
